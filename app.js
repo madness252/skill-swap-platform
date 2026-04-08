@@ -188,10 +188,10 @@ function startChat(userId, userName) {
     window.chatInterval = setInterval(getMessages, 3000);
 }
 
-async function sendMessage() {
+async function sendMessage(textOverride = null) {
     const input = document.getElementById('chat-input');
-    const msg = input.value;
-    if (!msg || !activeChatUser) return;
+    const text = textOverride || input.value;
+    if (!text || !activeChatUser) return;
 
     try {
         await fetch(`${API}/send-message`, {
@@ -200,10 +200,10 @@ async function sendMessage() {
             body: JSON.stringify({
                 senderId: currentUser._id,
                 receiverId: activeChatUser.id,
-                message: msg
+                message: text
             })
         });
-        input.value = '';
+        if (!textOverride) input.value = '';
         getMessages();
     } catch (err) {
         console.error("Msg send error", err);
@@ -241,6 +241,19 @@ async function getMessages() {
 }
 
 function startMeet() {
-    window.open("https://meet.google.com/new");
+    if (!activeChatUser) {
+        alert("Please select a contact to send a meeting link.");
+        return;
+    }
+    
+    // Generate a unique meeting link (simulated)
+    const meetId = Math.random().toString(36).substring(2, 5) + '-' + 
+                   Math.random().toString(36).substring(2, 6) + '-' + 
+                   Math.random().toString(36).substring(2, 5);
+    const meetLink = `https://meet.google.com/${meetId}`;
+    
+    const message = `I would like to start a video session with you. Join here: ${meetLink}`;
+    
+    // Send as a message
+    sendMessage(message);
 }
-
