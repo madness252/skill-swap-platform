@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SkillSwap - Connect, Learn, and Share Skills with Ease.">
+  <title>SkillSwap | Modern Peer Learning</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+<!-- Authentication View -->
+<div id="auth-view" class="view active">
+  <div class="auth-card">
+    <div style="text-align: center; margin-bottom: 2rem;">
+      <h1 style="background: linear-gradient(to right, var(--primary), var(--secondary)); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-size: 2.5rem; font-weight: 700;">SkillSwap</h1>
+      <p id="auth-subtitle" style="color: var(--text-muted);">Welcome back! Please login to continue.</p>
+    </div>
+
+    <!-- Login Form -->
+    <div id="login-form">
+      <div style="display: flex; flex-direction: column; gap: 1rem;">
+        <input id="login-email" placeholder="Email Address">
+        <input id="login-password" type="password" placeholder="Password">
+        <button onclick="login()" id="login-btn">
+          <i data-lucide="log-in"></i>
+          Login
+        </button>
+      </div>
+      <p style="margin-top: 1.5rem; text-align: center; font-size: 0.9rem; color: var(--text-muted);">
+        Don't have an account? <span class="toggle-link" onclick="toggleAuth(false)">Register</span>
+      </p>
+    </div>
+
+    <!-- Register Form (Hidden by default) -->
+    <div id="register-form" style="display: none;">
+      <div style="display: flex; flex-direction: column; gap: 1rem;">
+        <input id="reg-name" placeholder="Full Name">
+        <input id="reg-email" placeholder="Email Address">
+        <input id="reg-password" type="password" placeholder="Password">
+        <input id="reg-skills" placeholder="Skills (comma separated)">
+        <button onclick="register()" id="register-btn">
+          <i data-lucide="user-plus"></i>
+          Create Account
+        </button>
+      </div>
+      <p style="margin-top: 1.5rem; text-align: center; font-size: 0.9rem; color: var(--text-muted);">
+        Already have an account? <span class="toggle-link" onclick="toggleAuth(true)">Login</span>
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- Main Application Dashboard -->
+<div id="app-view" class="view">
+  <header style="display: flex; justify-content: space-between; align-items: center; padding: 1.5rem 2rem;">
+    <h1 style="margin: 0; font-size: 1.8rem;">SkillSwap</h1>
+    <div style="display: flex; align-items: center; gap: 1rem;">
+      <span id="user-display" style="font-weight: 600;"></span>
+      <button onclick="logout()" style="padding: 0.5rem 1rem; background: rgba(255,0,0,0.1); color: #ff4d4d; border: 1px solid rgba(255,0,0,0.2);">
+        <i data-lucide="log-out" style="width: 16px;"></i>
+        Logout
+      </button>
+    </div>
+  </header>
+
+  <main class="dashboard-grid">
+    <!-- Sidebar: Friends & Recommendations -->
+    <aside class="sidebar-section">
+      <div class="card">
+        <div class="sidebar-title">
+          <i data-lucide="users"></i>
+          Your Friends
+        </div>
+        <div id="friends-list" style="display: flex; flex-direction: column; gap: 0.75rem;">
+          <p style="color: var(--text-muted); font-size: 0.85rem; text-align: center;">No friends added yet.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sidebar-title">
+          <i data-lucide="sparkles"></i>
+          Recommended for You
+        </div>
+        <div id="recommendations-list" style="display: flex; flex-direction: column; gap: 0.75rem;">
+          <!-- Loaded dynamically -->
+        </div>
+      </div>
+    </aside>
+
+    <!-- Center: Main Chat Box -->
+    <section class="chat-container">
+      <div class="chat-header">
+        <div style="display: flex; align-items: center; gap: 0.75rem;">
+          <div id="active-chat-avatar" class="avatar">?</div>
+          <div>
+            <div id="active-chat-name" style="font-weight: 600;">Select a contact</div>
+            <div id="active-chat-status" style="font-size: 0.75rem; color: #10b981;">Online</div>
+          </div>
+        </div>
+        <button onclick="startMeet()" class="meet-btn" style="width: auto; padding: 0.5rem 1rem;">
+          <i data-lucide="video"></i>
+          Meet
+        </button>
+      </div>
+
+      <div id="chat-messages" class="chat-messages">
+        <div style="text-align: center; color: var(--text-muted); margin-top: 5rem;">
+          <i data-lucide="message-square" style="width: 48px; height: 48px; opacity: 0.2; margin-bottom: 1rem;"></i>
+          <p>Start a conversation to learn something new!</p>
+        </div>
+      </div>
+
+      <div class="chat-input-area">
+        <input id="chat-input" placeholder="Type a message..." disabled>
+        <button id="send-btn" onclick="sendMessage()" disabled>
+          <i data-lucide="send"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- Sidebar: User Search / Online Users -->
+    <aside class="sidebar-section">
+      <div class="card">
+        <div class="sidebar-title">
+          <i data-lucide="search"></i>
+          Find Mentors
+        </div>
+        <input id="user-search" placeholder="Search by skill..." style="font-size: 0.85rem; margin-bottom: 0.5rem;">
+        <div id="search-results" style="display: flex; flex-direction: column; gap: 0.75rem;">
+          <!-- Loaded dynamically -->
+        </div>
+      </div>
+    </aside>
+  </main>
+</div>
+
+<script src="app.js"></script>
+<script>
+  // Initial icons check
+  lucide.createIcons();
+</script>
+</body>
+</html>
+
